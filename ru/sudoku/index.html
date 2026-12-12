@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru" data-game="sudoku">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Судоку — играть онлайн бесплатно | Перерыв</title>
+<meta name="description" content="Судоку онлайн бесплатно в браузере: без рекламы, регистрации и звука. Ещё 14 классических игр для короткого перерыва на работе или дома.">
+<link rel="canonical" href="https://office-min.github.io/ru/sudoku/">
+<link rel="alternate" hreflang="ru" href="https://office-min.github.io/ru/sudoku/">
+<link rel="alternate" hreflang="kk" href="https://office-min.github.io/kk/sudoku/">
+<link rel="alternate" hreflang="en" href="https://office-min.github.io/en/sudoku/">
+<link rel="alternate" hreflang="es" href="https://office-min.github.io/es/sudoku/">
+<link rel="alternate" hreflang="pt" href="https://office-min.github.io/pt/sudoku/">
+<link rel="alternate" hreflang="fr" href="https://office-min.github.io/fr/sudoku/">
+<link rel="alternate" hreflang="de" href="https://office-min.github.io/de/sudoku/">
+<link rel="alternate" hreflang="tr" href="https://office-min.github.io/tr/sudoku/">
+<link rel="alternate" hreflang="zh" href="https://office-min.github.io/zh/sudoku/">
+<link rel="alternate" hreflang="hi" href="https://office-min.github.io/hi/sudoku/">
+<link rel="alternate" hreflang="x-default" href="https://office-min.github.io/en/sudoku/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Перерыв">
+<meta property="og:title" content="Судоку — играть онлайн бесплатно | Перерыв">
+<meta property="og:description" content="Судоку онлайн бесплатно в браузере: без рекламы, регистрации и звука. Ещё 14 классических игр для короткого перерыва на работе или дома.">
+<meta property="og:url" content="https://office-min.github.io/ru/sudoku/">
+<meta property="og:image" content="https://office-min.github.io/og.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top"><h1><span data-t="brand">Перерыв</span><i>.</i></h1><div class="tools"><button class="lnk" id="go-fb" data-t="fb_t">Обратная связь</button><button class="lnk" id="go-dn" data-t="dn_t">Поддержать проект</button><label class="lang"><span class="sr" data-t="lang">Язык</span><select id="lang" aria-label="Language"></select></label></div></div>
+<p data-t="site_sub">Пятнадцать классических игр на пару минут. Без рекламы, регистрации и звука: всё работает прямо в браузере, а рекорды хранятся только у вас.</p>
+</header>
+<nav id="tabs">
+<a href="/ru/solitaire/" data-t="g_solitaire">Косынка</a><a href="/ru/mines/" data-t="g_mines">Сапёр</a><a href="/ru/2048/">2048</a><a href="/ru/tetris/" data-t="g_tetris">Тетрис</a><a href="/ru/snake/" data-t="g_snake">Змейка</a><a href="/ru/sudoku/" aria-current="page" data-t="g_sudoku">Судоку</a><a href="/ru/spider/" data-t="g_spider">Паук</a><a href="/ru/lines/" data-t="g_lines">Линии</a><a href="/ru/ttt/" data-t="g_ttt">Крестики-нолики</a><a href="/ru/sea/" data-t="g_sea">Морской бой</a><a href="/ru/four/" data-t="g_four">4 в ряд</a><a href="/ru/fifteen/" data-t="g_fifteen">Пятнашки</a><a href="/ru/memory/" data-t="g_memory">Найди пару</a><a href="/ru/ark/" data-t="g_ark">Арканоид</a><a href="/ru/word/" data-t="g_word">5 букв</a>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="game" hidden id="g-solitaire">
+<div class="bar">
+<h2 data-t="g_solitaire">Косынка</h2>
+<div class="stats"><span><em data-t="s_moves">Ходы</em><b id="sol-moves">0</b></span><span><em data-t="s_wins">Побед</em><b id="sol-wins">0</b></span></div>
+<div class="btns"><button id="sol-undo" data-t="b_undo">Отменить</button><button id="sol-auto" data-t="b_home">Всё в дом</button><button class="pri" id="sol-new" data-t="b_deal">Новая раздача</button></div>
+</div>
+<div class="stage" id="sol"><div class="row" id="sol-top"></div><div class="row" id="sol-tab"></div></div>
+<p class="hint" data-t="h_solitaire">Щёлкните карту, затем место, куда её положить. Повторный щелчок по выбранной карте отправит её в дом. Колода — левый верхний угол.</p>
+<p class="msg" id="sol-msg"></p>
+</section>
+
+<section class="game" hidden id="g-mines">
+<div class="bar">
+<h2 data-t="g_mines">Сапёр</h2>
+<div class="stats"><span><em data-t="s_mleft">Мин осталось</em><b id="ms-left">0</b></span><span><em data-t="s_time">Время, с</em><b id="ms-time">0</b></span><span><em data-t="s_best">Рекорд</em><b id="ms-best">—</b></span></div>
+<div class="btns"><select id="ms-lvl" aria-label="Уровень"><option value="easy" data-t="o_beg">Новичок 9×9</option><option value="mid" data-t="o_int">Любитель 16×16</option></select><button id="ms-flag" aria-pressed="false" data-t="b_flags">⚑ Флажки</button><button class="pri" id="ms-new" data-t="b_again">Заново</button></div>
+</div>
+<div class="stage"><div id="ms-grid"></div></div>
+<p class="hint" data-t="h_mines">Щелчок открывает клетку, правая кнопка или долгое нажатие ставит флажок. Щелчок по открытой цифре открывает соседей, если флажков вокруг достаточно.</p>
+<p class="msg" id="ms-msg"></p>
+</section>
+
+<section class="game" hidden id="g-2048">
+<div class="bar">
+<h2>2048</h2>
+<div class="stats"><span><em data-t="s_score">Счёт</em><b id="t-score">0</b></span><span><em data-t="s_best">Рекорд</em><b id="t-best">0</b></span></div>
+<div class="btns"><button id="t-undo" data-t="b_undomove">Отменить ход</button><button class="pri" id="t-new" data-t="b_newgame">Новая игра</button></div>
+</div>
+<div class="stage"><div id="t-grid"></div></div>
+<p class="hint" data-t="h_2048">Стрелки или WASD на клавиатуре, свайпы на телефоне. Соединяйте одинаковые плитки и доберитесь до 2048.</p>
+<p class="msg" id="t-msg"></p>
+</section>
+
+<section class="game" hidden id="g-tetris">
+<div class="bar">
+<h2 data-t="g_tetris">Тетрис</h2>
+<div class="stats"><span><em data-t="s_points">Очки</em><b id="tt-score">0</b></span><span><em data-t="s_rows">Линии</em><b id="tt-lines">0</b></span><span><em data-t="s_level">Уровень</em><b id="tt-level">1</b></span><span><em data-t="s_best">Рекорд</em><b id="tt-best">0</b></span></div>
+<div class="btns"><button id="tt-pause" data-t="b_pause">Пауза</button><button class="pri" id="tt-start" data-t="b_start">Старт</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="tt-cv" width="300" height="600"></canvas>
+<div class="side"><em data-t="s_next">Следующая</em><canvas id="tt-next" width="120" height="96"></canvas>
+<div class="pad" id="tt-pad"><span></span><button data-k="U" aria-label="Повернуть">⟳</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button><span></span><button data-k=" " aria-label="Сбросить">⤓</button><span></span></div>
+</div></div></div>
+<p class="hint" data-t="h_tetris">← → двигать, ↑ повернуть, ↓ ускорить, пробел — сбросить, P — пауза.</p>
+<p class="msg" id="tt-msg"></p>
+</section>
+
+<section class="game" hidden id="g-snake">
+<div class="bar">
+<h2 data-t="g_snake">Змейка</h2>
+<div class="stats"><span><em data-t="s_apples">Яблоки</em><b id="sn-score">0</b></span><span><em data-t="s_best">Рекорд</em><b id="sn-best">0</b></span></div>
+<div class="btns"><button id="sn-pause" data-t="b_pause">Пауза</button><button class="pri" id="sn-start" data-t="b_start">Старт</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="sn-cv" width="400" height="400"></canvas>
+<div class="side"><div class="pad" id="sn-pad"><span></span><button data-k="U" aria-label="Вверх">↑</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button></div></div>
+</div></div>
+<p class="hint" data-t="h_snake">Стрелки или WASD, свайпы по полю на телефоне. С каждым яблоком змейка чуть быстрее. P — пауза.</p>
+<p class="msg" id="sn-msg"></p>
+</section>
+
+<section class="game" id="g-sudoku">
+<div class="bar">
+<h2 data-t="g_sudoku">Судоку</h2>
+<div class="stats"><span><em data-t="s_time">Время, с</em><b id="su-time">0</b></span><span><em data-t="s_errors">Ошибки</em><b id="su-err">0</b></span></div>
+<div class="btns"><select id="su-lvl" aria-label="Сложность"><option value="36" data-t="o_easy">Лёгкий</option><option value="46" selected data-t="o_med">Средний</option><option value="56" data-t="o_hard">Сложный</option></select><button class="pri" id="su-new" data-t="b_new">Новая</button></div>
+</div>
+<div class="stage"><div id="su-grid"></div><div class="numpad" id="su-pad"></div></div>
+<p class="hint" data-t="h_sudoku">Выберите клетку и цифру на панели или на клавиатуре. Стрелки двигают выделение, Backspace стирает. Повторяющиеся цифры подсвечиваются красным.</p>
+<p class="msg" id="su-msg"></p>
+</section>
+
+<section class="game" hidden id="g-spider">
+<div class="bar">
+<h2 data-t="g_spider">Паук</h2>
+<div class="stats"><span><em data-t="s_moves">Ходы</em><b id="sp-moves">0</b></span><span><em data-t="s_wins">Побед</em><b id="sp-wins">0</b></span></div>
+<div class="btns"><select id="sp-suits" aria-label="Масти"><option value="1" data-t="o_s1">1 масть</option><option value="2" data-t="o_s2">2 масти</option></select><button id="sp-undo" data-t="b_undo">Отменить</button><button class="pri" id="sp-new" data-t="b_deal">Новая раздача</button></div>
+</div>
+<div class="stage" id="sp"><div class="row10" id="sp-top"></div><div class="row10" id="sp-tab"></div></div>
+<p class="hint" data-t="h_spider">Собирайте убывающие ряды от короля до туза одной масти. Щёлкните карту, затем столбец; повторный щелчок сам найдёт подходящий столбец. Колода слева сдаёт по карте в каждый столбец.</p>
+<p class="msg" id="sp-msg"></p>
+</section>
+
+<section class="game" hidden id="g-lines">
+<div class="bar">
+<h2 data-t="g_lines">Линии</h2>
+<div class="stats"><span><em data-t="s_points">Очки</em><b id="ln-score">0</b></span><span><em data-t="s_best">Рекорд</em><b id="ln-best">0</b></span><span><em data-t="s_nexts">Следующие</em><b class="ln-next" id="ln-next"></b></span></div>
+<div class="btns"><button class="pri" id="ln-new" data-t="b_newgame">Новая игра</button></div>
+</div>
+<div class="stage"><div id="ln-grid"></div></div>
+<p class="hint" data-t="h_lines">Щёлкните шарик и пустую клетку, куда его переставить: путь должен быть свободен. Пять и больше шариков одного цвета в линию исчезают. Если линия не собралась, появляются три новых шарика.</p>
+<p class="msg" id="ln-msg"></p>
+</section>
+
+<section class="game" hidden id="g-ttt">
+<div class="bar">
+<h2 data-t="g_ttt">Крестики-нолики</h2>
+<div class="stats"><span><em data-t="s_won">Победы</em><b id="xo-w">0</b></span><span><em data-t="s_draws">Ничьи</em><b id="xo-d">0</b></span><span><em data-t="s_losses">Поражения</em><b id="xo-l">0</b></span></div>
+<div class="btns"><select id="xo-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">Лёгкий</option><option value="hard" data-t="o_unb">Непобедимый</option></select><button class="pri" id="xo-new" data-t="b_match">Новая партия</button></div>
+</div>
+<div class="stage"><div id="xo"></div></div>
+<p class="hint" data-t="h_ttt">Вы играете крестиками против компьютера. Первый ход переходит по очереди.</p>
+<p class="msg" id="xo-msg"></p>
+</section>
+
+<section class="game" hidden id="g-sea">
+<div class="bar">
+<h2 data-t="g_sea">Морской бой</h2>
+<div class="stats"><span><em data-t="s_enemy">Кораблей у противника</em><b id="sea-left">10</b></span><span><em data-t="s_mine">Ваших кораблей</em><b id="sea-mine">10</b></span></div>
+<div class="btns"><button id="sea-shuffle" data-t="b_ships">Переставить корабли</button><button class="pri" id="sea-new" data-t="b_newgame">Новая игра</button></div>
+</div>
+<div class="stage"><div class="seas"><div><h3 data-t="sea_mine">Ваш флот</h3><div class="sea" id="sea-me"></div></div><div><h3 data-t="sea_enemy">Флот противника</h3><div class="sea" id="sea-en"></div></div></div><p id="sea-st"></p></div>
+<p class="hint" data-t="h_sea">Стреляйте по полю противника. Попали — стреляете ещё. Корабли не касаются друг друга, поэтому клетки вокруг потопленного отмечаются сами.</p>
+<p class="msg" id="sea-msg"></p>
+</section>
+
+<section class="game" hidden id="g-four">
+<div class="bar">
+<h2 data-t="g_four">4 в ряд</h2>
+<div class="stats"><span><em data-t="s_won">Победы</em><b id="c4-w">0</b></span><span><em data-t="s_draws">Ничьи</em><b id="c4-d">0</b></span><span><em data-t="s_losses">Поражения</em><b id="c4-l">0</b></span></div>
+<div class="btns"><select id="c4-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">Лёгкий</option><option value="hard" selected data-t="o_hard">Сложный</option></select><button class="pri" id="c4-new" data-t="b_match">Новая партия</button></div>
+</div>
+<div class="stage"><div id="c4"></div></div>
+<p class="hint" data-t="h_four">Щёлкните по столбцу, чтобы бросить оранжевую фишку. Соберите четыре в ряд по горизонтали, вертикали или диагонали раньше компьютера.</p>
+<p class="msg" id="c4-msg"></p>
+</section>
+
+<section class="game" hidden id="g-fifteen">
+<div class="bar">
+<h2 data-t="g_fifteen">Пятнашки</h2>
+<div class="stats"><span><em data-t="s_moves">Ходы</em><b id="f15-moves">0</b></span><span><em data-t="s_time">Время, с</em><b id="f15-time">0</b></span><span><em data-t="s_best">Рекорд</em><b id="f15-best">—</b></span></div>
+<div class="btns"><button class="pri" id="f15-new" data-t="b_shuffle">Перемешать</button></div>
+</div>
+<div class="stage"><div id="f15"></div></div>
+<p class="hint" data-t="h_fifteen">Расставьте фишки по порядку от 1 до 15. Щёлкните фишку рядом с пустой клеткой или двигайте стрелками. Фишки на своих местах становятся оранжевыми.</p>
+<p class="msg" id="f15-msg"></p>
+</section>
+
+<section class="game" hidden id="g-memory">
+<div class="bar">
+<h2 data-t="g_memory">Найди пару</h2>
+<div class="stats"><span><em data-t="s_moves">Ходы</em><b id="mem-moves">0</b></span><span><em data-t="s_pairs">Пары</em><b id="mem-found">0</b></span><span><em data-t="s_best">Рекорд</em><b id="mem-best">—</b></span></div>
+<div class="btns"><button class="pri" id="mem-new" data-t="b_newgame">Новая игра</button></div>
+</div>
+<div class="stage"><div id="mem"></div></div>
+<p class="hint" data-t="h_memory">Открывайте по две карты и запоминайте символы. Найдите все 10 пар за наименьшее число ходов.</p>
+<p class="msg" id="mem-msg"></p>
+</section>
+
+<section class="game" hidden id="g-ark">
+<div class="bar">
+<h2 data-t="g_ark">Арканоид</h2>
+<div class="stats"><span><em data-t="s_points">Очки</em><b id="ar-score">0</b></span><span><em data-t="s_lives">Жизни</em><b id="ar-lives">3</b></span><span><em data-t="s_level">Уровень</em><b id="ar-level">1</b></span><span><em data-t="s_best">Рекорд</em><b id="ar-best">0</b></span></div>
+<div class="btns"><button id="ar-pause" data-t="b_pause">Пауза</button><button class="pri" id="ar-start" data-t="b_start">Старт</button></div>
+</div>
+<div class="stage dark"><div class="play"><canvas id="ar-cv" width="480" height="360"></canvas></div></div>
+<p class="hint" data-t="h_ark">Двигайте платформу мышью, пальцем или стрелками. Щелчок или пробел запускает мяч, P — пауза.</p>
+<p class="msg" id="ar-msg"></p>
+</section>
+
+<section class="game" hidden id="g-word">
+<div class="bar">
+<h2 data-t="g_word">5 букв</h2>
+<div class="stats"><span><em data-t="s_guessed">Угадано</em><b id="wd-w">0</b></span><span><em data-t="s_played">Сыграно</em><b id="wd-p">0</b></span></div>
+<div class="btns"><button class="pri" id="wd-new" data-t="b_newword">Новое слово</button></div>
+</div>
+<div class="stage dark"><div id="wd"></div><div class="kb" id="wd-kb"></div></div>
+<p class="hint" id="wd-hint" data-t="h_word_ru">Угадайте существительное из 5 букв за 6 попыток. Зелёная буква стоит на своём месте, жёлтая есть в слове, но в другом месте. Ё пишется как Е.</p>
+<p class="msg" id="wd-msg"></p>
+</section>
+
+</main>
+
+<section class="wrap extra" id="contact">
+<div class="box" id="fb-box">
+<h2 data-t="fb_t">Обратная связь</h2>
+<p data-t="fb_p">Нашли ошибку или хотите новую игру? Напишите — мы читаем каждое сообщение.</p>
+<form id="fb" novalidate>
+<label for="fb-msg" data-t="fb_msg">Сообщение</label>
+<textarea id="fb-msg" name="message" maxlength="3000" required></textarea>
+<label for="fb-mail" data-t="fb_mail">Email для ответа (необязательно)</label>
+<input id="fb-mail" name="email" type="email" autocomplete="email">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="send"><button class="pri" type="submit" data-t="fb_send">Отправить</button><span id="fb-st" role="status"></span></div>
+</form>
+</div>
+<div class="box" id="dn-box" hidden>
+<h2 data-t="dn_t">Поддержать проект</h2>
+<p data-t="dn_p">Сайт бесплатный и без рекламы. Если игры скрашивают ваши перерывы, можно поддержать его развитие — по желанию.</p>
+<div class="dn" id="dn-list"></div>
+</div>
+</section>
+
+<footer class="wrap" data-t="foot">Игры сами встают на паузу, когда вы переключаетесь на другую вкладку или игру. Рекорды хранятся в этом браузере и никуда не отправляются.<p class="langs"><a href="/ru/sudoku/" hreflang="ru" lang="ru">Русский</a> · <a href="/kk/sudoku/" hreflang="kk" lang="kk">Қазақша</a> · <a href="/en/sudoku/" hreflang="en" lang="en">English</a> · <a href="/es/sudoku/" hreflang="es" lang="es">Español</a> · <a href="/pt/sudoku/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/sudoku/" hreflang="fr" lang="fr">Français</a> · <a href="/de/sudoku/" hreflang="de" lang="de">Deutsch</a> · <a href="/tr/sudoku/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/zh/sudoku/" hreflang="zh" lang="zh">中文</a> · <a href="/hi/sudoku/" hreflang="hi" lang="hi">हिन्दी</a></p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
