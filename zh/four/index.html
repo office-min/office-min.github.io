@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh" data-lang="zh" data-game="four">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>四子棋 — 免费在线玩 | 休息一下</title>
+<meta name="description" content="在浏览器中免费玩四子棋：无广告、无需注册、无声音。另有 14 款经典小游戏，适合工作或在家时短暂休息。">
+<link rel="canonical" href="https://office-min.github.io/zh/four/">
+<link rel="alternate" hreflang="ru" href="https://office-min.github.io/ru/four/">
+<link rel="alternate" hreflang="kk" href="https://office-min.github.io/kk/four/">
+<link rel="alternate" hreflang="en" href="https://office-min.github.io/en/four/">
+<link rel="alternate" hreflang="es" href="https://office-min.github.io/es/four/">
+<link rel="alternate" hreflang="pt" href="https://office-min.github.io/pt/four/">
+<link rel="alternate" hreflang="fr" href="https://office-min.github.io/fr/four/">
+<link rel="alternate" hreflang="de" href="https://office-min.github.io/de/four/">
+<link rel="alternate" hreflang="tr" href="https://office-min.github.io/tr/four/">
+<link rel="alternate" hreflang="zh" href="https://office-min.github.io/zh/four/">
+<link rel="alternate" hreflang="hi" href="https://office-min.github.io/hi/four/">
+<link rel="alternate" hreflang="x-default" href="https://office-min.github.io/en/four/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="休息一下">
+<meta property="og:title" content="四子棋 — 免费在线玩 | 休息一下">
+<meta property="og:description" content="在浏览器中免费玩四子棋：无广告、无需注册、无声音。另有 14 款经典小游戏，适合工作或在家时短暂休息。">
+<meta property="og:url" content="https://office-min.github.io/zh/four/">
+<meta property="og:image" content="https://office-min.github.io/og.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top"><h1><span data-t="brand">休息一下</span><i>.</i></h1><div class="tools"><button class="lnk" id="go-fb" data-t="fb_t">意见反馈</button><button class="lnk" id="go-dn" data-t="dn_t">支持本项目</button><label class="lang"><span class="sr" data-t="lang">语言</span><select id="lang" aria-label="Language"></select></label></div></div>
+<p data-t="site_sub">十五款经典小游戏，适合两分钟的休息。无广告、无需注册、无声音：一切都在浏览器中运行，记录只保存在你的设备上。</p>
+</header>
+<nav id="tabs">
+<a href="/zh/solitaire/" data-t="g_solitaire">纸牌接龙</a><a href="/zh/mines/" data-t="g_mines">扫雷</a><a href="/zh/2048/">2048</a><a href="/zh/tetris/" data-t="g_tetris">俄罗斯方块</a><a href="/zh/snake/" data-t="g_snake">贪吃蛇</a><a href="/zh/sudoku/" data-t="g_sudoku">数独</a><a href="/zh/spider/" data-t="g_spider">蜘蛛纸牌</a><a href="/zh/lines/" data-t="g_lines">彩色连珠</a><a href="/zh/ttt/" data-t="g_ttt">井字棋</a><a href="/zh/sea/" data-t="g_sea">海战棋</a><a href="/zh/four/" aria-current="page" data-t="g_four">四子棋</a><a href="/zh/fifteen/" data-t="g_fifteen">数字华容道</a><a href="/zh/memory/" data-t="g_memory">记忆翻牌</a><a href="/zh/ark/" data-t="g_ark">打砖块</a><a href="/zh/word/" data-t="g_word">五字母</a>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="game" hidden id="g-solitaire">
+<div class="bar">
+<h2 data-t="g_solitaire">纸牌接龙</h2>
+<div class="stats"><span><em data-t="s_moves">步数</em><b id="sol-moves">0</b></span><span><em data-t="s_wins">胜局</em><b id="sol-wins">0</b></span></div>
+<div class="btns"><button id="sol-undo" data-t="b_undo">撤销</button><button id="sol-auto" data-t="b_home">自动收牌</button><button class="pri" id="sol-new" data-t="b_deal">重新发牌</button></div>
+</div>
+<div class="stage" id="sol"><div class="row" id="sol-top"></div><div class="row" id="sol-tab"></div></div>
+<p class="hint" data-t="h_solitaire">点击一张牌，再点击要放的位置。再次点击已选中的牌会把它送到收牌区。牌堆在左上角。</p>
+<p class="msg" id="sol-msg"></p>
+</section>
+
+<section class="game" hidden id="g-mines">
+<div class="bar">
+<h2 data-t="g_mines">扫雷</h2>
+<div class="stats"><span><em data-t="s_mleft">剩余地雷</em><b id="ms-left">0</b></span><span><em data-t="s_time">时间（秒）</em><b id="ms-time">0</b></span><span><em data-t="s_best">最佳</em><b id="ms-best">—</b></span></div>
+<div class="btns"><select id="ms-lvl" aria-label="Уровень"><option value="easy" data-t="o_beg">初级 9×9</option><option value="mid" data-t="o_int">中级 16×16</option></select><button id="ms-flag" aria-pressed="false" data-t="b_flags">⚑ 插旗</button><button class="pri" id="ms-new" data-t="b_again">重新开始</button></div>
+</div>
+<div class="stage"><div id="ms-grid"></div></div>
+<p class="hint" data-t="h_mines">单击打开格子，右键或长按插旗。周围旗子数量足够时，点击已打开的数字会打开相邻格子。</p>
+<p class="msg" id="ms-msg"></p>
+</section>
+
+<section class="game" hidden id="g-2048">
+<div class="bar">
+<h2>2048</h2>
+<div class="stats"><span><em data-t="s_score">得分</em><b id="t-score">0</b></span><span><em data-t="s_best">最佳</em><b id="t-best">0</b></span></div>
+<div class="btns"><button id="t-undo" data-t="b_undomove">撤销一步</button><button class="pri" id="t-new" data-t="b_newgame">新游戏</button></div>
+</div>
+<div class="stage"><div id="t-grid"></div></div>
+<p class="hint" data-t="h_2048">使用方向键或 WASD，手机上滑动。合并相同的方块，凑出 2048。</p>
+<p class="msg" id="t-msg"></p>
+</section>
+
+<section class="game" hidden id="g-tetris">
+<div class="bar">
+<h2 data-t="g_tetris">俄罗斯方块</h2>
+<div class="stats"><span><em data-t="s_points">分数</em><b id="tt-score">0</b></span><span><em data-t="s_rows">行数</em><b id="tt-lines">0</b></span><span><em data-t="s_level">等级</em><b id="tt-level">1</b></span><span><em data-t="s_best">最佳</em><b id="tt-best">0</b></span></div>
+<div class="btns"><button id="tt-pause" data-t="b_pause">暂停</button><button class="pri" id="tt-start" data-t="b_start">开始</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="tt-cv" width="300" height="600"></canvas>
+<div class="side"><em data-t="s_next">下一个</em><canvas id="tt-next" width="120" height="96"></canvas>
+<div class="pad" id="tt-pad"><span></span><button data-k="U" aria-label="Повернуть">⟳</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button><span></span><button data-k=" " aria-label="Сбросить">⤓</button><span></span></div>
+</div></div></div>
+<p class="hint" data-t="h_tetris">← → 移动，↑ 旋转，↓ 加速，空格 直接落下，P 暂停。</p>
+<p class="msg" id="tt-msg"></p>
+</section>
+
+<section class="game" hidden id="g-snake">
+<div class="bar">
+<h2 data-t="g_snake">贪吃蛇</h2>
+<div class="stats"><span><em data-t="s_apples">苹果</em><b id="sn-score">0</b></span><span><em data-t="s_best">最佳</em><b id="sn-best">0</b></span></div>
+<div class="btns"><button id="sn-pause" data-t="b_pause">暂停</button><button class="pri" id="sn-start" data-t="b_start">开始</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="sn-cv" width="400" height="400"></canvas>
+<div class="side"><div class="pad" id="sn-pad"><span></span><button data-k="U" aria-label="Вверх">↑</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button></div></div>
+</div></div>
+<p class="hint" data-t="h_snake">方向键或 WASD，手机上在棋盘上滑动。每吃一个苹果蛇会变快。P 暂停。</p>
+<p class="msg" id="sn-msg"></p>
+</section>
+
+<section class="game" hidden id="g-sudoku">
+<div class="bar">
+<h2 data-t="g_sudoku">数独</h2>
+<div class="stats"><span><em data-t="s_time">时间（秒）</em><b id="su-time">0</b></span><span><em data-t="s_errors">错误</em><b id="su-err">0</b></span></div>
+<div class="btns"><select id="su-lvl" aria-label="Сложность"><option value="36" data-t="o_easy">简单</option><option value="46" selected data-t="o_med">中等</option><option value="56" data-t="o_hard">困难</option></select><button class="pri" id="su-new" data-t="b_new">新题</button></div>
+</div>
+<div class="stage"><div id="su-grid"></div><div class="numpad" id="su-pad"></div></div>
+<p class="hint" data-t="h_sudoku">选择格子，再从数字面板或键盘输入数字。方向键移动选择，退格键清除。重复的数字会标红。</p>
+<p class="msg" id="su-msg"></p>
+</section>
+
+<section class="game" hidden id="g-spider">
+<div class="bar">
+<h2 data-t="g_spider">蜘蛛纸牌</h2>
+<div class="stats"><span><em data-t="s_moves">步数</em><b id="sp-moves">0</b></span><span><em data-t="s_wins">胜局</em><b id="sp-wins">0</b></span></div>
+<div class="btns"><select id="sp-suits" aria-label="Масти"><option value="1" data-t="o_s1">单花色</option><option value="2" data-t="o_s2">双花色</option></select><button id="sp-undo" data-t="b_undo">撤销</button><button class="pri" id="sp-new" data-t="b_deal">重新发牌</button></div>
+</div>
+<div class="stage" id="sp"><div class="row10" id="sp-top"></div><div class="row10" id="sp-tab"></div></div>
+<p class="hint" data-t="h_spider">按同一花色从 K 到 A 依次递减排列。点击一张牌，再点击一列；再次点击会自动找到合适的列。左侧牌堆会给每列各发一张牌。</p>
+<p class="msg" id="sp-msg"></p>
+</section>
+
+<section class="game" hidden id="g-lines">
+<div class="bar">
+<h2 data-t="g_lines">彩色连珠</h2>
+<div class="stats"><span><em data-t="s_points">分数</em><b id="ln-score">0</b></span><span><em data-t="s_best">最佳</em><b id="ln-best">0</b></span><span><em data-t="s_nexts">下一组</em><b class="ln-next" id="ln-next"></b></span></div>
+<div class="btns"><button class="pri" id="ln-new" data-t="b_newgame">新游戏</button></div>
+</div>
+<div class="stage"><div id="ln-grid"></div></div>
+<p class="hint" data-t="h_lines">点击一个球，再点击要移动到的空格；路径必须畅通。同色五个及以上连成一线会消除。若未消除，会出现三个新球。</p>
+<p class="msg" id="ln-msg"></p>
+</section>
+
+<section class="game" hidden id="g-ttt">
+<div class="bar">
+<h2 data-t="g_ttt">井字棋</h2>
+<div class="stats"><span><em data-t="s_won">胜</em><b id="xo-w">0</b></span><span><em data-t="s_draws">平</em><b id="xo-d">0</b></span><span><em data-t="s_losses">负</em><b id="xo-l">0</b></span></div>
+<div class="btns"><select id="xo-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">简单</option><option value="hard" data-t="o_unb">不可战胜</option></select><button class="pri" id="xo-new" data-t="b_match">再来一局</button></div>
+</div>
+<div class="stage"><div id="xo"></div></div>
+<p class="hint" data-t="h_ttt">你执 X 与电脑对战，每局轮流先手。</p>
+<p class="msg" id="xo-msg"></p>
+</section>
+
+<section class="game" hidden id="g-sea">
+<div class="bar">
+<h2 data-t="g_sea">海战棋</h2>
+<div class="stats"><span><em data-t="s_enemy">敌方舰船</em><b id="sea-left">10</b></span><span><em data-t="s_mine">我方舰船</em><b id="sea-mine">10</b></span></div>
+<div class="btns"><button id="sea-shuffle" data-t="b_ships">重新布阵</button><button class="pri" id="sea-new" data-t="b_newgame">新游戏</button></div>
+</div>
+<div class="stage"><div class="seas"><div><h3 data-t="sea_mine">我方舰队</h3><div class="sea" id="sea-me"></div></div><div><h3 data-t="sea_enemy">敌方舰队</h3><div class="sea" id="sea-en"></div></div></div><p id="sea-st"></p></div>
+<p class="hint" data-t="h_sea">向敌方海域开炮。命中可以继续射击。舰船互不相邻，所以被击沉舰船周围的格子会自动标记。</p>
+<p class="msg" id="sea-msg"></p>
+</section>
+
+<section class="game" id="g-four">
+<div class="bar">
+<h2 data-t="g_four">四子棋</h2>
+<div class="stats"><span><em data-t="s_won">胜</em><b id="c4-w">0</b></span><span><em data-t="s_draws">平</em><b id="c4-d">0</b></span><span><em data-t="s_losses">负</em><b id="c4-l">0</b></span></div>
+<div class="btns"><select id="c4-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">简单</option><option value="hard" selected data-t="o_hard">困难</option></select><button class="pri" id="c4-new" data-t="b_match">再来一局</button></div>
+</div>
+<div class="stage"><div id="c4"></div></div>
+<p class="hint" data-t="h_four">点击一列投下橙色棋子。抢在电脑之前横、竖或斜连成四个。</p>
+<p class="msg" id="c4-msg"></p>
+</section>
+
+<section class="game" hidden id="g-fifteen">
+<div class="bar">
+<h2 data-t="g_fifteen">数字华容道</h2>
+<div class="stats"><span><em data-t="s_moves">步数</em><b id="f15-moves">0</b></span><span><em data-t="s_time">时间（秒）</em><b id="f15-time">0</b></span><span><em data-t="s_best">最佳</em><b id="f15-best">—</b></span></div>
+<div class="btns"><button class="pri" id="f15-new" data-t="b_shuffle">打乱</button></div>
+</div>
+<div class="stage"><div id="f15"></div></div>
+<p class="hint" data-t="h_fifteen">把方块按 1 到 15 排好。点击空格旁的方块或使用方向键。放对位置的方块会变成橙色。</p>
+<p class="msg" id="f15-msg"></p>
+</section>
+
+<section class="game" hidden id="g-memory">
+<div class="bar">
+<h2 data-t="g_memory">记忆翻牌</h2>
+<div class="stats"><span><em data-t="s_moves">步数</em><b id="mem-moves">0</b></span><span><em data-t="s_pairs">配对</em><b id="mem-found">0</b></span><span><em data-t="s_best">最佳</em><b id="mem-best">—</b></span></div>
+<div class="btns"><button class="pri" id="mem-new" data-t="b_newgame">新游戏</button></div>
+</div>
+<div class="stage"><div id="mem"></div></div>
+<p class="hint" data-t="h_memory">每次翻开两张牌并记住图案。用最少的步数找出全部 10 对。</p>
+<p class="msg" id="mem-msg"></p>
+</section>
+
+<section class="game" hidden id="g-ark">
+<div class="bar">
+<h2 data-t="g_ark">打砖块</h2>
+<div class="stats"><span><em data-t="s_points">分数</em><b id="ar-score">0</b></span><span><em data-t="s_lives">生命</em><b id="ar-lives">3</b></span><span><em data-t="s_level">等级</em><b id="ar-level">1</b></span><span><em data-t="s_best">最佳</em><b id="ar-best">0</b></span></div>
+<div class="btns"><button id="ar-pause" data-t="b_pause">暂停</button><button class="pri" id="ar-start" data-t="b_start">开始</button></div>
+</div>
+<div class="stage dark"><div class="play"><canvas id="ar-cv" width="480" height="360"></canvas></div></div>
+<p class="hint" data-t="h_ark">用鼠标、手指或方向键移动挡板。单击或空格发球，P 暂停。</p>
+<p class="msg" id="ar-msg"></p>
+</section>
+
+<section class="game" hidden id="g-word">
+<div class="bar">
+<h2 data-t="g_word">五字母</h2>
+<div class="stats"><span><em data-t="s_guessed">猜中</em><b id="wd-w">0</b></span><span><em data-t="s_played">已玩</em><b id="wd-p">0</b></span></div>
+<div class="btns"><button class="pri" id="wd-new" data-t="b_newword">换一个词</button></div>
+</div>
+<div class="stage dark"><div id="wd"></div><div class="kb" id="wd-kb"></div></div>
+<p class="hint" id="wd-hint" data-t="h_word_en">在 6 次内猜出一个 5 个字母的英文单词。绿色表示字母位置正确，黄色表示字母在单词中但位置不对。</p>
+<p class="msg" id="wd-msg"></p>
+</section>
+
+</main>
+
+<section class="wrap extra" id="contact">
+<div class="box" id="fb-box">
+<h2 data-t="fb_t">意见反馈</h2>
+<p data-t="fb_p">发现了问题或想要新游戏？告诉我们，每条留言我们都会看。</p>
+<form id="fb" novalidate>
+<label for="fb-msg" data-t="fb_msg">留言</label>
+<textarea id="fb-msg" name="message" maxlength="3000" required></textarea>
+<label for="fb-mail" data-t="fb_mail">回复邮箱（可选）</label>
+<input id="fb-mail" name="email" type="email" autocomplete="email">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="send"><button class="pri" type="submit" data-t="fb_send">发送</button><span id="fb-st" role="status"></span></div>
+</form>
+</div>
+<div class="box" id="dn-box" hidden>
+<h2 data-t="dn_t">支持本项目</h2>
+<p data-t="dn_p">本站免费且无广告。如果这些游戏让你的休息更愉快，欢迎自愿支持。</p>
+<div class="dn" id="dn-list"></div>
+</div>
+</section>
+
+<footer class="wrap" data-t="foot">切换到其他标签页或游戏时，游戏会自动暂停。记录保存在本浏览器中，不会发送到任何地方。<p class="langs"><a href="/ru/four/" hreflang="ru" lang="ru">Русский</a> · <a href="/kk/four/" hreflang="kk" lang="kk">Қазақша</a> · <a href="/en/four/" hreflang="en" lang="en">English</a> · <a href="/es/four/" hreflang="es" lang="es">Español</a> · <a href="/pt/four/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/four/" hreflang="fr" lang="fr">Français</a> · <a href="/de/four/" hreflang="de" lang="de">Deutsch</a> · <a href="/tr/four/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/zh/four/" hreflang="zh" lang="zh">中文</a> · <a href="/hi/four/" hreflang="hi" lang="hi">हिन्दी</a></p></footer>
+<script src="/app.js"></script>
+</body>
+</html>

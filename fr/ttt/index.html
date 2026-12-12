@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr" data-game="ttt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; object-src 'none'; base-uri 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Morpion — jouer gratuitement en ligne | La pause</title>
+<meta name="description" content="Jouez à Morpion gratuitement dans le navigateur : sans pub, sans inscription, sans son. Et 14 autres jeux classiques pour une petite pause.">
+<link rel="canonical" href="https://office-min.github.io/fr/ttt/">
+<link rel="alternate" hreflang="ru" href="https://office-min.github.io/ru/ttt/">
+<link rel="alternate" hreflang="kk" href="https://office-min.github.io/kk/ttt/">
+<link rel="alternate" hreflang="en" href="https://office-min.github.io/en/ttt/">
+<link rel="alternate" hreflang="es" href="https://office-min.github.io/es/ttt/">
+<link rel="alternate" hreflang="pt" href="https://office-min.github.io/pt/ttt/">
+<link rel="alternate" hreflang="fr" href="https://office-min.github.io/fr/ttt/">
+<link rel="alternate" hreflang="de" href="https://office-min.github.io/de/ttt/">
+<link rel="alternate" hreflang="tr" href="https://office-min.github.io/tr/ttt/">
+<link rel="alternate" hreflang="zh" href="https://office-min.github.io/zh/ttt/">
+<link rel="alternate" hreflang="hi" href="https://office-min.github.io/hi/ttt/">
+<link rel="alternate" hreflang="x-default" href="https://office-min.github.io/en/ttt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La pause">
+<meta property="og:title" content="Morpion — jouer gratuitement en ligne | La pause">
+<meta property="og:description" content="Jouez à Morpion gratuitement dans le navigateur : sans pub, sans inscription, sans son. Et 14 autres jeux classiques pour une petite pause.">
+<meta property="og:url" content="https://office-min.github.io/fr/ttt/">
+<meta property="og:image" content="https://office-min.github.io/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%23ececee'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23ff4f00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="top"><h1><span data-t="brand">La pause</span><i>.</i></h1><div class="tools"><button class="lnk" id="go-fb" data-t="fb_t">Vos retours</button><button class="lnk" id="go-dn" data-t="dn_t">Soutenir le projet</button><label class="lang"><span class="sr" data-t="lang">Langue</span><select id="lang" aria-label="Language"></select></label></div></div>
+<p data-t="site_sub">Quinze jeux classiques pour une pause de deux minutes. Sans pub, sans inscription et sans son : tout fonctionne dans le navigateur et vos records restent chez vous.</p>
+</header>
+<nav id="tabs">
+<a href="/fr/solitaire/" data-t="g_solitaire">Solitaire</a><a href="/fr/mines/" data-t="g_mines">Démineur</a><a href="/fr/2048/">2048</a><a href="/fr/tetris/" data-t="g_tetris">Tetris</a><a href="/fr/snake/" data-t="g_snake">Snake</a><a href="/fr/sudoku/" data-t="g_sudoku">Sudoku</a><a href="/fr/spider/" data-t="g_spider">Spider</a><a href="/fr/lines/" data-t="g_lines">Lines</a><a href="/fr/ttt/" aria-current="page" data-t="g_ttt">Morpion</a><a href="/fr/sea/" data-t="g_sea">Bataille navale</a><a href="/fr/four/" data-t="g_four">Puissance 4</a><a href="/fr/fifteen/" data-t="g_fifteen">Taquin</a><a href="/fr/memory/" data-t="g_memory">Memory</a><a href="/fr/ark/" data-t="g_ark">Casse-briques</a><a href="/fr/word/" data-t="g_word">5 lettres</a>
+</nav>
+</div>
+
+<main class="wrap">
+
+<section class="game" hidden id="g-solitaire">
+<div class="bar">
+<h2 data-t="g_solitaire">Solitaire</h2>
+<div class="stats"><span><em data-t="s_moves">Coups</em><b id="sol-moves">0</b></span><span><em data-t="s_wins">Victoires</em><b id="sol-wins">0</b></span></div>
+<div class="btns"><button id="sol-undo" data-t="b_undo">Annuler</button><button id="sol-auto" data-t="b_home">Tout ranger</button><button class="pri" id="sol-new" data-t="b_deal">Nouvelle donne</button></div>
+</div>
+<div class="stage" id="sol"><div class="row" id="sol-top"></div><div class="row" id="sol-tab"></div></div>
+<p class="hint" data-t="h_solitaire">Cliquez sur une carte, puis sur l’endroit où la poser. Un second clic l’envoie vers les fondations. La pioche est en haut à gauche.</p>
+<p class="msg" id="sol-msg"></p>
+</section>
+
+<section class="game" hidden id="g-mines">
+<div class="bar">
+<h2 data-t="g_mines">Démineur</h2>
+<div class="stats"><span><em data-t="s_mleft">Mines</em><b id="ms-left">0</b></span><span><em data-t="s_time">Temps, s</em><b id="ms-time">0</b></span><span><em data-t="s_best">Record</em><b id="ms-best">—</b></span></div>
+<div class="btns"><select id="ms-lvl" aria-label="Уровень"><option value="easy" data-t="o_beg">Débutant 9×9</option><option value="mid" data-t="o_int">Intermédiaire 16×16</option></select><button id="ms-flag" aria-pressed="false" data-t="b_flags">⚑ Drapeaux</button><button class="pri" id="ms-new" data-t="b_again">Recommencer</button></div>
+</div>
+<div class="stage"><div id="ms-grid"></div></div>
+<p class="hint" data-t="h_mines">Clic pour ouvrir une case ; clic droit ou appui long pour poser un drapeau. Un clic sur un chiffre ouvre ses voisines s’il y a assez de drapeaux autour.</p>
+<p class="msg" id="ms-msg"></p>
+</section>
+
+<section class="game" hidden id="g-2048">
+<div class="bar">
+<h2>2048</h2>
+<div class="stats"><span><em data-t="s_score">Score</em><b id="t-score">0</b></span><span><em data-t="s_best">Record</em><b id="t-best">0</b></span></div>
+<div class="btns"><button id="t-undo" data-t="b_undomove">Annuler le coup</button><button class="pri" id="t-new" data-t="b_newgame">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div id="t-grid"></div></div>
+<p class="hint" data-t="h_2048">Flèches ou WASD au clavier, glissez sur mobile. Fusionnez les tuiles identiques jusqu’à 2048.</p>
+<p class="msg" id="t-msg"></p>
+</section>
+
+<section class="game" hidden id="g-tetris">
+<div class="bar">
+<h2 data-t="g_tetris">Tetris</h2>
+<div class="stats"><span><em data-t="s_points">Points</em><b id="tt-score">0</b></span><span><em data-t="s_rows">Lignes</em><b id="tt-lines">0</b></span><span><em data-t="s_level">Niveau</em><b id="tt-level">1</b></span><span><em data-t="s_best">Record</em><b id="tt-best">0</b></span></div>
+<div class="btns"><button id="tt-pause" data-t="b_pause">Pause</button><button class="pri" id="tt-start" data-t="b_start">Jouer</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="tt-cv" width="300" height="600"></canvas>
+<div class="side"><em data-t="s_next">Suivante</em><canvas id="tt-next" width="120" height="96"></canvas>
+<div class="pad" id="tt-pad"><span></span><button data-k="U" aria-label="Повернуть">⟳</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button><span></span><button data-k=" " aria-label="Сбросить">⤓</button><span></span></div>
+</div></div></div>
+<p class="hint" data-t="h_tetris">← → déplacer, ↑ tourner, ↓ accélérer, Espace lâcher, P pause.</p>
+<p class="msg" id="tt-msg"></p>
+</section>
+
+<section class="game" hidden id="g-snake">
+<div class="bar">
+<h2 data-t="g_snake">Snake</h2>
+<div class="stats"><span><em data-t="s_apples">Pommes</em><b id="sn-score">0</b></span><span><em data-t="s_best">Record</em><b id="sn-best">0</b></span></div>
+<div class="btns"><button id="sn-pause" data-t="b_pause">Pause</button><button class="pri" id="sn-start" data-t="b_start">Jouer</button></div>
+</div>
+<div class="stage dark"><div class="play">
+<canvas id="sn-cv" width="400" height="400"></canvas>
+<div class="side"><div class="pad" id="sn-pad"><span></span><button data-k="U" aria-label="Вверх">↑</button><span></span><button data-k="L" aria-label="Влево">←</button><button data-k="D" aria-label="Вниз">↓</button><button data-k="R" aria-label="Вправо">→</button></div></div>
+</div></div>
+<p class="hint" data-t="h_snake">Flèches ou WASD, ou glissez sur le plateau. Le serpent accélère à chaque pomme. P pour la pause.</p>
+<p class="msg" id="sn-msg"></p>
+</section>
+
+<section class="game" hidden id="g-sudoku">
+<div class="bar">
+<h2 data-t="g_sudoku">Sudoku</h2>
+<div class="stats"><span><em data-t="s_time">Temps, s</em><b id="su-time">0</b></span><span><em data-t="s_errors">Erreurs</em><b id="su-err">0</b></span></div>
+<div class="btns"><select id="su-lvl" aria-label="Сложность"><option value="36" data-t="o_easy">Facile</option><option value="46" selected data-t="o_med">Moyen</option><option value="56" data-t="o_hard">Difficile</option></select><button class="pri" id="su-new" data-t="b_new">Nouveau</button></div>
+</div>
+<div class="stage"><div id="su-grid"></div><div class="numpad" id="su-pad"></div></div>
+<p class="hint" data-t="h_sudoku">Choisissez une case et un chiffre sur le pavé ou au clavier. Les flèches déplacent la sélection, Retour arrière efface. Les doublons s’affichent en rouge.</p>
+<p class="msg" id="su-msg"></p>
+</section>
+
+<section class="game" hidden id="g-spider">
+<div class="bar">
+<h2 data-t="g_spider">Spider</h2>
+<div class="stats"><span><em data-t="s_moves">Coups</em><b id="sp-moves">0</b></span><span><em data-t="s_wins">Victoires</em><b id="sp-wins">0</b></span></div>
+<div class="btns"><select id="sp-suits" aria-label="Масти"><option value="1" data-t="o_s1">1 couleur</option><option value="2" data-t="o_s2">2 couleurs</option></select><button id="sp-undo" data-t="b_undo">Annuler</button><button class="pri" id="sp-new" data-t="b_deal">Nouvelle donne</button></div>
+</div>
+<div class="stage" id="sp"><div class="row10" id="sp-top"></div><div class="row10" id="sp-tab"></div></div>
+<p class="hint" data-t="h_spider">Formez des suites décroissantes du Roi à l’As d’une même couleur. Cliquez sur une carte puis sur une colonne ; un second clic trouve une colonne adaptée. La pioche à gauche distribue une carte par colonne.</p>
+<p class="msg" id="sp-msg"></p>
+</section>
+
+<section class="game" hidden id="g-lines">
+<div class="bar">
+<h2 data-t="g_lines">Lines</h2>
+<div class="stats"><span><em data-t="s_points">Points</em><b id="ln-score">0</b></span><span><em data-t="s_best">Record</em><b id="ln-best">0</b></span><span><em data-t="s_nexts">Suivantes</em><b class="ln-next" id="ln-next"></b></span></div>
+<div class="btns"><button class="pri" id="ln-new" data-t="b_newgame">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div id="ln-grid"></div></div>
+<p class="hint" data-t="h_lines">Cliquez sur une bille puis sur une case vide ; le chemin doit être libre. Cinq billes ou plus de même couleur alignées disparaissent. Sinon, trois nouvelles billes apparaissent.</p>
+<p class="msg" id="ln-msg"></p>
+</section>
+
+<section class="game" id="g-ttt">
+<div class="bar">
+<h2 data-t="g_ttt">Morpion</h2>
+<div class="stats"><span><em data-t="s_won">Victoires</em><b id="xo-w">0</b></span><span><em data-t="s_draws">Nuls</em><b id="xo-d">0</b></span><span><em data-t="s_losses">Défaites</em><b id="xo-l">0</b></span></div>
+<div class="btns"><select id="xo-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">Facile</option><option value="hard" data-t="o_unb">Imbattable</option></select><button class="pri" id="xo-new" data-t="b_match">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div id="xo"></div></div>
+<p class="hint" data-t="h_ttt">Vous jouez les X contre l’ordinateur. Le premier coup alterne à chaque partie.</p>
+<p class="msg" id="xo-msg"></p>
+</section>
+
+<section class="game" hidden id="g-sea">
+<div class="bar">
+<h2 data-t="g_sea">Bataille navale</h2>
+<div class="stats"><span><em data-t="s_enemy">Navires ennemis</em><b id="sea-left">10</b></span><span><em data-t="s_mine">Vos navires</em><b id="sea-mine">10</b></span></div>
+<div class="btns"><button id="sea-shuffle" data-t="b_ships">Replacer les navires</button><button class="pri" id="sea-new" data-t="b_newgame">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div class="seas"><div><h3 data-t="sea_mine">Votre flotte</h3><div class="sea" id="sea-me"></div></div><div><h3 data-t="sea_enemy">Flotte ennemie</h3><div class="sea" id="sea-en"></div></div></div><p id="sea-st"></p></div>
+<p class="hint" data-t="h_sea">Tirez sur la grille ennemie. Touché : vous rejouez. Les navires ne se touchent pas, donc les cases autour d’un navire coulé sont marquées d’office.</p>
+<p class="msg" id="sea-msg"></p>
+</section>
+
+<section class="game" hidden id="g-four">
+<div class="bar">
+<h2 data-t="g_four">Puissance 4</h2>
+<div class="stats"><span><em data-t="s_won">Victoires</em><b id="c4-w">0</b></span><span><em data-t="s_draws">Nuls</em><b id="c4-d">0</b></span><span><em data-t="s_losses">Défaites</em><b id="c4-l">0</b></span></div>
+<div class="btns"><select id="c4-lvl" aria-label="Сложность"><option value="easy" data-t="o_easy">Facile</option><option value="hard" selected data-t="o_hard">Difficile</option></select><button class="pri" id="c4-new" data-t="b_match">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div id="c4"></div></div>
+<p class="hint" data-t="h_four">Cliquez sur une colonne pour lâcher un jeton orange. Alignez-en quatre à l’horizontale, à la verticale ou en diagonale avant l’ordinateur.</p>
+<p class="msg" id="c4-msg"></p>
+</section>
+
+<section class="game" hidden id="g-fifteen">
+<div class="bar">
+<h2 data-t="g_fifteen">Taquin</h2>
+<div class="stats"><span><em data-t="s_moves">Coups</em><b id="f15-moves">0</b></span><span><em data-t="s_time">Temps, s</em><b id="f15-time">0</b></span><span><em data-t="s_best">Record</em><b id="f15-best">—</b></span></div>
+<div class="btns"><button class="pri" id="f15-new" data-t="b_shuffle">Mélanger</button></div>
+</div>
+<div class="stage"><div id="f15"></div></div>
+<p class="hint" data-t="h_fifteen">Rangez les pièces de 1 à 15. Cliquez sur une pièce voisine du trou ou utilisez les flèches. Les pièces bien placées deviennent orange.</p>
+<p class="msg" id="f15-msg"></p>
+</section>
+
+<section class="game" hidden id="g-memory">
+<div class="bar">
+<h2 data-t="g_memory">Memory</h2>
+<div class="stats"><span><em data-t="s_moves">Coups</em><b id="mem-moves">0</b></span><span><em data-t="s_pairs">Paires</em><b id="mem-found">0</b></span><span><em data-t="s_best">Record</em><b id="mem-best">—</b></span></div>
+<div class="btns"><button class="pri" id="mem-new" data-t="b_newgame">Nouvelle partie</button></div>
+</div>
+<div class="stage"><div id="mem"></div></div>
+<p class="hint" data-t="h_memory">Retournez deux cartes à la fois et retenez les symboles. Trouvez les 10 paires en un minimum de coups.</p>
+<p class="msg" id="mem-msg"></p>
+</section>
+
+<section class="game" hidden id="g-ark">
+<div class="bar">
+<h2 data-t="g_ark">Casse-briques</h2>
+<div class="stats"><span><em data-t="s_points">Points</em><b id="ar-score">0</b></span><span><em data-t="s_lives">Vies</em><b id="ar-lives">3</b></span><span><em data-t="s_level">Niveau</em><b id="ar-level">1</b></span><span><em data-t="s_best">Record</em><b id="ar-best">0</b></span></div>
+<div class="btns"><button id="ar-pause" data-t="b_pause">Pause</button><button class="pri" id="ar-start" data-t="b_start">Jouer</button></div>
+</div>
+<div class="stage dark"><div class="play"><canvas id="ar-cv" width="480" height="360"></canvas></div></div>
+<p class="hint" data-t="h_ark">Déplacez la raquette à la souris, au doigt ou aux flèches. Clic ou Espace lance la balle, P pour la pause.</p>
+<p class="msg" id="ar-msg"></p>
+</section>
+
+<section class="game" hidden id="g-word">
+<div class="bar">
+<h2 data-t="g_word">5 lettres</h2>
+<div class="stats"><span><em data-t="s_guessed">Trouvés</em><b id="wd-w">0</b></span><span><em data-t="s_played">Parties</em><b id="wd-p">0</b></span></div>
+<div class="btns"><button class="pri" id="wd-new" data-t="b_newword">Nouveau mot</button></div>
+</div>
+<div class="stage dark"><div id="wd"></div><div class="kb" id="wd-kb"></div></div>
+<p class="hint" id="wd-hint" data-t="h_word_en">Devinez le mot anglais de 5 lettres en 6 essais. Vert : bonne place ; jaune : la lettre est dans le mot, mais ailleurs.</p>
+<p class="msg" id="wd-msg"></p>
+</section>
+
+</main>
+
+<section class="wrap extra" id="contact">
+<div class="box" id="fb-box">
+<h2 data-t="fb_t">Vos retours</h2>
+<p data-t="fb_p">Un bug ou une idée de jeu ? Écrivez-nous : nous lisons chaque message.</p>
+<form id="fb" novalidate>
+<label for="fb-msg" data-t="fb_msg">Message</label>
+<textarea id="fb-msg" name="message" maxlength="3000" required></textarea>
+<label for="fb-mail" data-t="fb_mail">E-mail pour vous répondre (facultatif)</label>
+<input id="fb-mail" name="email" type="email" autocomplete="email">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="send"><button class="pri" type="submit" data-t="fb_send">Envoyer</button><span id="fb-st" role="status"></span></div>
+</form>
+</div>
+<div class="box" id="dn-box" hidden>
+<h2 data-t="dn_t">Soutenir le projet</h2>
+<p data-t="dn_p">Le site est gratuit et sans pub. Si les jeux égayent vos pauses, vous pouvez le soutenir — c’est facultatif.</p>
+<div class="dn" id="dn-list"></div>
+</div>
+</section>
+
+<footer class="wrap" data-t="foot">Les jeux se mettent en pause quand vous changez d’onglet ou de jeu. Les records restent dans ce navigateur et ne sont envoyés nulle part.<p class="langs"><a href="/ru/ttt/" hreflang="ru" lang="ru">Русский</a> · <a href="/kk/ttt/" hreflang="kk" lang="kk">Қазақша</a> · <a href="/en/ttt/" hreflang="en" lang="en">English</a> · <a href="/es/ttt/" hreflang="es" lang="es">Español</a> · <a href="/pt/ttt/" hreflang="pt" lang="pt">Português</a> · <a href="/fr/ttt/" hreflang="fr" lang="fr">Français</a> · <a href="/de/ttt/" hreflang="de" lang="de">Deutsch</a> · <a href="/tr/ttt/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/zh/ttt/" hreflang="zh" lang="zh">中文</a> · <a href="/hi/ttt/" hreflang="hi" lang="hi">हिन्दी</a></p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
